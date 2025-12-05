@@ -1,0 +1,248 @@
+/* SidebarMobile - Overlay menu mobile (visibile solo < 992px) */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1998;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sidebar-mobile {
+  position: fixed;
+  top: 0;
+  left: -280px; /* Nascosto fuori schermo */
+  bottom: 0;
+  width: 280px;
+  background-color: #252526;
+  z-index: 1999;
+  transition: left 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar-mobile.open {
+  left: 0; /* Slide da sinistra */
+}
+
+.sidebar-mobile-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+  gap: 1.5rem;
+}
+
+/* Header con logo e close */
+.sidebar-mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+}
+
+.sidebar-mobile-logo {
+  height: 20px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.sidebar-close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+
+.sidebar-close-btn:hover {
+  opacity: 0.7;
+}
+
+/* Search bar mobile */
+.sidebar-mobile-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-mobile-search input {
+  width: 100%;
+  background-color: #2e2e2e;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.sidebar-mobile-search input::placeholder {
+  color: #8e8e93;
+}
+
+.sidebar-mobile-search input:focus {
+  outline: none;
+  border-color: #fc3c44;
+}
+
+.search-icon-mobile {
+  position: absolute;
+  left: 0.75rem;
+  color: #fc3c44;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+/* Navigation menu mobile */
+.sidebar-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-mobile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem;
+  color: #8e8e93;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-size: 1rem;
+}
+
+.sidebar-mobile-nav-item:hover {
+  background-color: #2e2e2e;
+  color: #fff;
+}
+
+.sidebar-mobile-nav-item.active {
+  background-color: #2e2e2e;
+  color: #fff;
+}
+
+.sidebar-mobile-nav-item.active .nav-icon-mobile {
+  color: #fc3c44;
+}
+
+.nav-icon-mobile {
+  font-size: 1.3rem;
+  color: #fc3c44;
+}
+
+/* Sezione Preferiti mobile */
+.sidebar-mobile-favorites {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #2e2e2e;
+  overflow: hidden;
+}
+
+.favorites-title-mobile {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 0.75rem 0;
+  padding: 0 0.75rem;
+}
+
+.favorites-list-mobile {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.favorites-list-mobile::-webkit-scrollbar {
+  width: 4px;
+}
+
+.favorites-list-mobile::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.favorites-list-mobile::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 2px;
+}
+
+.empty-favorites-mobile {
+  color: #5a5a5a;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+
+/* Item preferito mobile */
+.favorite-item-mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.favorite-item-mobile:hover {
+  background-color: #2e2e2e;
+}
+
+.favorite-cover-mobile {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.favorite-info-mobile {
+  flex: 1;
+  min-width: 0;
+}
+
+.favorite-title-mobile {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 0.2rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.favorite-artist-mobile {
+  font-size: 0.75rem;
+  color: #8e8e93;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nascondi su desktop */
+@media (min-width: 992px) {
+  .sidebar-overlay,
+  .sidebar-mobile {
+    display: none !important;
+  }
+}

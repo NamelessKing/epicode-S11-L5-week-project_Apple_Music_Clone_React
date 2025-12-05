@@ -1,0 +1,113 @@
+/* HeroSection - Mobile First */
+
+.hero-section {
+  padding: 1rem 1rem;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+/* Carousel scrollabile */
+.hero-carousel {
+  position: relative;
+}
+
+.carousel-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slides {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Card */
+.hero-card {
+  min-width: 280px;
+  max-width: 280px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.card-text {
+  padding: 0 0 0.75rem 0;
+  background-color: transparent;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.card-category {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 0.25rem 0;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .hero-section {
+    padding: 2rem 2rem;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .carousel-slides {
+    gap: 1rem;
+  }
+
+  .hero-card {
+    min-width: 650px;
+    max-width: 650px;
+  }
+
+  .card-text {
+    padding: 0 0 1rem 0;
+    min-height: 100px;
+  }
+
+  .card-category {
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+  }
+}

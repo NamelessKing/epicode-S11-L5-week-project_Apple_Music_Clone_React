@@ -1,0 +1,186 @@
+/* NewReleases - Nuove uscite da API Deezer */
+
+.new-releases-section {
+  padding: 1.5rem 1rem;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 1rem 0;
+}
+
+/* Loading e Error */
+.loading-message,
+.error-message {
+  color: #8e8e93;
+  font-size: 1rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.error-message {
+  color: #fc3c44;
+}
+
+/* Griglia releases */
+.releases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Card release */
+.release-card {
+  transition: transform 0.2s;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Container immagine */
+.release-image-container {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+}
+
+.release-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.release-image-container:hover .release-image {
+  opacity: 0.8;
+}
+
+.release-info {
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.release-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+  margin-top: 0.1rem;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
+.favorite-btn:active {
+  transform: scale(0.9);
+}
+
+.heart-icon {
+  color: #8e8e93;
+  font-size: 1.2rem;
+  display: block;
+}
+
+.heart-icon.filled {
+  color: #fc3c44;
+}
+
+/* Nascondi card oltre la 6° su mobile */
+.release-card:nth-child(n + 7) {
+  display: none;
+}
+
+.release-card:hover {
+  transform: scale(1.02);
+}
+
+.release-card:hover .release-image {
+  opacity: 0.8;
+}
+
+.release-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.release-info {
+  padding: 0;
+}
+
+.release-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+  margin: 0 0 0.25rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.release-artist {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #8e8e93;
+  line-height: 1.3;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .new-releases-section {
+    padding: 2rem 2rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .releases-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Mostra tutte le 10 card su desktop */
+  .release-card:nth-child(n + 7) {
+    display: block;
+  }
+
+  .release-title {
+    font-size: 0.95rem;
+  }
+
+  .release-artist {
+    font-size: 0.85rem;
+  }
+}

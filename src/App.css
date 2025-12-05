@@ -1,0 +1,35 @@
+/* Apple Music Clone - Mobile First Styles */
+
+/* Container principale con background nero */
+.app-container {
+  background-color: #2e2e2e;
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* Main content - responsive per mobile e desktop */
+.main-content {
+  padding-top: 60px; /* Offset per HeaderMobile */
+  padding-bottom: 80px; /* Offset per PlayerMobile */
+  min-height: 100vh;
+}
+
+/* Desktop: offset per Sidebar e HeaderDesktop */
+@media (min-width: 992px) {
+  .main-content {
+    margin-left: 240px; /* Larghezza sidebar */
+    padding-top: 90px; /* Offset per HeaderDesktop (70px + 20px margin) */
+    padding-bottom: 0; /* No player in basso su desktop */
+  }
+}
+
+/* Player fisso in basso (solo mobile) */
+.player-placeholder {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: #2c2c2e;
+  border-top: 1px solid #444;
+}

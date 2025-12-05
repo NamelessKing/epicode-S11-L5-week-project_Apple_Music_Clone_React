@@ -1,0 +1,86 @@
+/* HeaderMobile - Visibile solo su mobile (max-width: 991px) */
+.header-mobile {
+  background-color: #2e2e2e !important;
+  padding: 0.5rem 0;
+  border-bottom: none;
+}
+
+/* Menu hamburger (sinistra) */
+.header-hamburger {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 24px;
+  height: 18px;
+}
+
+.header-hamburger:hover,
+.header-hamburger:focus {
+  opacity: 0.8;
+}
+
+/* Linee hamburger personalizzate */
+.hamburger-line {
+  width: 100%;
+  height: 2px;
+  background-color: #fc3c44;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Logo Apple Music (centro) */
+.header-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.header-logo:hover {
+  opacity: 0.8;
+}
+
+.music-logo-img {
+  height: 20px;
+  width: auto;
+  filter: brightness(0) invert(1); /* Rende il logo bianco */
+}
+
+/* Pulsante Accedi (destra) */
+.header-accedi-btn {
+  background-color: transparent;
+  border: none;
+  color: #fc3c44;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.header-accedi-btn:hover,
+.header-accedi-btn:focus {
+  opacity: 0.7;
+}
+
+/* Container header con flexbox */
+.header-mobile-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 1rem;
+}
+
+/* Media query: nascondi su desktop (>= 992px) */
+@media (min-width: 992px) {
+  .header-mobile {
+    display: none !important;
+  }
+}
